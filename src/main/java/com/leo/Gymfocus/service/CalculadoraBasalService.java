@@ -2,19 +2,12 @@ package com.leo.Gymfocus.service;
 
 import com.leo.Gymfocus.model.CalculadoraBasal;
 import com.leo.Gymfocus.dto.CalculadoraBasalRequestDTO;
-import com.leo.Gymfocus.repository.CalculadoraBasalRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class CalculadoraBasalService {
 
-    private final CalculadoraBasalRepository repository;
-
-    public CalculadoraBasalService(CalculadoraBasalRepository repository) {
-        this.repository = repository;
-    }
-
-    public CalculadoraBasal calcularESalvar(CalculadoraBasalRequestDTO request) {
+    public CalculadoraBasal calcular(CalculadoraBasalRequestDTO request) {
 
         double basal;
 
@@ -27,7 +20,6 @@ public class CalculadoraBasalService {
                     + (3.1 * request.getAltura())
                     - (4.3 * request.getIdade());
         }
-
 
         double fator = switch (request.getNivelAtividade()) {
             case 0 -> 1.2;
@@ -45,10 +37,9 @@ public class CalculadoraBasalService {
         entidade.setAltura(request.getAltura());
         entidade.setIdade(request.getIdade());
         entidade.setSexo(request.getSexo());
-
         entidade.setResultado(basal);
         entidade.setCaloriasTotais(totalCalorias);
 
-        return repository.save(entidade);
+        return entidade;
     }
 }

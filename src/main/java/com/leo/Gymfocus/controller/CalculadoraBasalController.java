@@ -20,7 +20,7 @@ public class CalculadoraBasalController {
     @PostMapping("/calcular")
     public ResponseEntity<CalculadoraBasal> calcular(@RequestBody CalculadoraBasalRequestDTO request) {
 
-        CalculadoraBasal resultado = service.calcularESalvar(request);
+        CalculadoraBasal resultado = service.calcular(request);
 
         return ResponseEntity.ok(resultado);
     }
